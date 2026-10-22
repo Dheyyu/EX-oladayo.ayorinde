@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bm7v41o1a4m51"]
+
+[ext_resource type="Script" uid="uid://c5l1a11d2pu1j" path="res://rock/rock.gd" id="1_qslt5"]
+[ext_resource type="Texture2D" uid="uid://b2cu0c4wstnqe" path="res://rock/rock_big.png" id="2_74c8a"]
+[ext_resource type="Texture2D" uid="uid://nwnjjmp2cig6" path="res://rock/rock_medium.png" id="3_t0tji"]
+[ext_resource type="Texture2D" uid="uid://c8q33jvdnmsl0" path="res://rock/rock_small.png" id="4_rgv3p"]
+
+[node name="Rock" type="Area2D" unique_id=878042916]
+script = ExtResource("1_qslt5")
+big_texture = ExtResource("2_74c8a")
+medium_texture = ExtResource("3_t0tji")
+small_texture = ExtResource("4_rgv3p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1874145212]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=457073383]

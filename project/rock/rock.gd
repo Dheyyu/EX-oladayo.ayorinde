@@ -1,0 +1,65 @@
+class_name Rock extends Area2D
+
+signal destroyed(rock: Rock)
+
+enum Size { SMALL, MEDIUM, BIG }
+
+const _COLLISION_RADIUS_BY_SIZE: Dictionary[Size, float] = {
+	Size.SMALL: 13.0,
+	Size.MEDIUM: 20.0,
+	Size.BIG: 42.0,
+}
+
+@export var big_texture: Texture2D
+@export var medium_texture: Texture2D
+@export var small_texture: Texture2D
+@export var max_spin_degrees: float = 90.0
+
+var size: Size = Size.BIG
+var velocity: Vector2 = Vector2.ZERO
+
+var _spin_speed: float = 0.0
+
+@onready var _sprite: Sprite2D = $Sprite2D
+@onready var _collision_shape: CollisionShape2D = $CollisionShape2D
+
+
+func _ready() -> void:
+	_sprite.texture = _texture_for_size()
+	_collision_shape.shape = _circle_for_size()
+	_spin_speed = deg_to_rad(randf_range(-max_spin_degrees, max_spin_degrees))
+	area_entered.connect(_on_area_entered)
+
+
+func _physics_process(delta: float) -> void:
+	position += velocity * delta
+	rotation += _spin_speed * delta
+	_wrap_around_screen()
+
+
+func _texture_for_size() -> Texture2D:
+	match size:
+		Size.SMALL:
+			return small_texture
+		Size.MEDIUM:
+			return medium_texture
+	return big_texture
+
+
+func _circle_for_size() -> CircleShape2D:
+	var circle: CircleShape2D = CircleShape2D.new()
+	circle.radius = _COLLISION_RADIUS_BY_SIZE[size]
+	return circle
+
+
+func _wrap_around_screen() -> void:
+	var screen_size: Vector2 = get_viewport_rect().size
+	position.x = wrapf(position.x, 0.0, screen_size.x)
+	position.y = wrapf(position.y, 0.0, screen_size.y)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if area is Laser:
+		area.queue_free()
+		destroyed.emit(self)
+		queue_free()

@@ -1,11 +1,20 @@
 class_name World extends Node2D
 
+signal wave_started(wave_number: int)
+
 const _PIECES_PER_SPLIT: int = 2
 
+@export var ship: Ship
 @export var rock_scene: PackedScene
-@export var rocks_per_wave: int = 4
+@export var first_wave_rock_count: int = 4
+@export var rocks_added_per_wave: int = 1
+@export var seconds_between_waves: float = 1.5
+@export var safe_spawn_distance: float = 200.0
 @export var min_rock_speed: float = 60.0
 @export var max_rock_speed: float = 140.0
+
+var _wave_number: int = 0
+var _rocks_remaining: int = 0
 
 
 func _ready() -> void:
@@ -13,8 +22,11 @@ func _ready() -> void:
 
 
 func _spawn_wave() -> void:
-	for _rock_number in rocks_per_wave:
-		_spawn_rock(Rock.Size.BIG, _random_edge_position())
+	_wave_number += 1
+	wave_started.emit(_wave_number)
+	var rock_count: int = first_wave_rock_count + (_wave_number - 1) * rocks_added_per_wave
+	for _rock_number in rock_count:
+		_spawn_rock(Rock.Size.BIG, _random_safe_spawn_position())
 
 
 func _spawn_rock(rock_size: Rock.Size, spawn_position: Vector2) -> void:
@@ -24,11 +36,19 @@ func _spawn_rock(rock_size: Rock.Size, spawn_position: Vector2) -> void:
 	rock.velocity = _random_rock_velocity()
 	rock.destroyed.connect(_on_rock_destroyed)
 	add_child.call_deferred(rock)
+	_rocks_remaining += 1
 
 
 func _random_rock_velocity() -> Vector2:
 	var direction: Vector2 = Vector2.RIGHT.rotated(randf() * TAU)
 	return direction * randf_range(min_rock_speed, max_rock_speed)
+
+
+func _random_safe_spawn_position() -> Vector2:
+	var spawn_position: Vector2 = _random_edge_position()
+	while _is_too_close_to_ship(spawn_position):
+		spawn_position = _random_edge_position()
+	return spawn_position
 
 
 func _random_edge_position() -> Vector2:
@@ -38,9 +58,25 @@ func _random_edge_position() -> Vector2:
 	return Vector2(0.0, randf() * screen_size.y)
 
 
-func _on_rock_destroyed(rock: Rock) -> void:
+func _is_too_close_to_ship(point: Vector2) -> bool:
+	return is_instance_valid(ship) and point.distance_to(ship.position) < safe_spawn_distance
+
+
+func _split_rock(rock: Rock) -> void:
 	if rock.size == Rock.Size.SMALL:
 		return
 	var smaller_size: Rock.Size = (rock.size - 1) as Rock.Size
 	for _piece_number in _PIECES_PER_SPLIT:
 		_spawn_rock(smaller_size, rock.position)
+
+
+func _start_next_wave_after_pause() -> void:
+	await get_tree().create_timer(seconds_between_waves).timeout
+	_spawn_wave()
+
+
+func _on_rock_destroyed(rock: Rock) -> void:
+	_rocks_remaining -= 1
+	_split_rock(rock)
+	if _rocks_remaining == 0:
+		_start_next_wave_after_pause()

@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://nt60uhcmbp5l" path="res://world/world.gd" id="1_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://bm7v41o1a4m51" path="res://rock/rock.tscn" id="2_4717r"]
 
-[node name="World" type="Node2D" unique_id=980741212]
+[node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship")]
 script = ExtResource("1_tcf2h")
+ship = NodePath("Ship")
 rock_scene = ExtResource("2_4717r")
 
 [node name="Ship" parent="." unique_id=703749014 instance=ExtResource("1_6xmxd")]

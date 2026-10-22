@@ -3,11 +3,10 @@ class_name Ship extends CharacterBody2D
 signal lives_changed(lives: int)
 signal destroyed
 
-@export var turn_speed_degrees: float = 240.0
-@export var thrust_acceleration: float = 500.0
-@export var max_speed: float = 450.0
-@export var drift_deceleration: float = 80.0
-@export var reverse_acceleration: float = 250.0
+@export var forward_speed: float = 380.0
+@export var backward_speed: float = 260.0
+@export var acceleration: float = 1000.0
+@export var turn_speed_degrees: float = 270.0
 @export var laser_scene: PackedScene
 @export var fire_sound: AudioStream
 @export var seconds_between_shots: float = 0.25
@@ -30,11 +29,31 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_turn(delta)
-	_apply_thrust(delta)
+	_move(delta)
 	move_and_slide()
 	_stay_on_screen()
 	_fire_when_ready(delta)
+
+
+func try_take_hit() -> bool:
+	if not _invincibility_timer.is_stopped():
+		return false
+	_lives -= 1
+	lives_changed.emit(_lives)
+	if _lives <= 0:
+		_explode()
+	else:
+		_play_sound(hit_sound)
+		_invincibility_timer.start()
+		_animation_player.play("blink")
+	return true
+
+
+func _move(delta: float) -> void:
+	_turn(delta)
+	var forward_direction: Vector2 = Vector2.RIGHT.rotated(rotation)
+	var target_velocity: Vector2 = forward_direction * _target_speed()
+	velocity = velocity.move_toward(target_velocity, acceleration * delta)
 
 
 func _turn(delta: float) -> void:
@@ -42,26 +61,18 @@ func _turn(delta: float) -> void:
 	rotation += deg_to_rad(turn_speed_degrees) * turn_direction * delta
 
 
-func _apply_thrust(delta: float) -> void:
-	var forward: Vector2 = Vector2.RIGHT.rotated(rotation)
-	if Input.is_action_pressed("thrust"):
-		velocity += forward * thrust_acceleration * delta
-	elif Input.is_action_pressed("reverse"):
-		velocity -= forward * reverse_acceleration * delta
-	else:
-		velocity = velocity.move_toward(Vector2.ZERO, drift_deceleration * delta)
-	velocity = velocity.limit_length(max_speed)
+func _target_speed() -> float:
+	if Input.is_action_pressed("move_forward"):
+		return forward_speed
+	if Input.is_action_pressed("move_backward"):
+		return -backward_speed
+	return 0.0
 
 
 func _stay_on_screen() -> void:
 	var top_left_limit: Vector2 = Vector2(screen_margin, screen_margin)
 	var bottom_right_limit: Vector2 = get_viewport_rect().size - top_left_limit
-	var clamped_position: Vector2 = position.clamp(top_left_limit, bottom_right_limit)
-	if clamped_position.x != position.x:
-		velocity.x = 0.0
-	if clamped_position.y != position.y:
-		velocity.y = 0.0
-	position = clamped_position
+	position = position.clamp(top_left_limit, bottom_right_limit)
 
 
 func _fire_when_ready(delta: float) -> void:
@@ -85,20 +96,6 @@ func _play_sound(sound: AudioStream) -> void:
 	add_sibling(sound_player)
 	sound_player.play()
 	sound_player.finished.connect(sound_player.queue_free)
-
-
-func try_take_hit() -> bool:
-	if not _invincibility_timer.is_stopped():
-		return false
-	_lives -= 1
-	lives_changed.emit(_lives)
-	if _lives <= 0:
-		_explode()
-	else:
-		_play_sound(hit_sound)
-		_invincibility_timer.start()
-		_animation_player.play("blink")
-	return true
 
 
 func _explode() -> void:

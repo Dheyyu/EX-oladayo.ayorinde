@@ -8,11 +8,10 @@ Space Rocks is a 2D space shooter inspired by Asteroids. Fly your ship around th
 
 | Key | Action |
 | --- | ------ |
-| <kbd>W</kbd> / <kbd>Up</kbd> | Move up |
-| <kbd>A</kbd> / <kbd>Left arrow</kbd> | Move left |
-| <kbd>S</kbd> / <kbd>Down arrow</kbd> | Move down |
-| <kbd>D</kbd> / <kbd>Right arrow</kbd> | Move right |
-| Mouse | Aim |
+| <kbd>W</kbd> / <kbd>Up</kbd> | Fly forward |
+| <kbd>A</kbd> / <kbd>Left arrow</kbd> | Turn left |
+| <kbd>S</kbd> / <kbd>Down arrow</kbd> | Fly backward |
+| <kbd>D</kbd> / <kbd>Right arrow</kbd> | Turn right |
 | Left Mouse Button <kbd>Spacebar</kbd> | Shoot |
 
 ## How to Play

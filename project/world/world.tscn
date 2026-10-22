@@ -5,10 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://bm7v41o1a4m51" path="res://rock/rock.tscn" id="2_4717r"]
 [ext_resource type="Texture2D" uid="uid://df1bq3lhil1js" path="res://world/background.png" id="3_mmdvd"]
 [ext_resource type="PackedScene" uid="uid://bbspd8joxfyh4" path="res://hud/hud.tscn" id="4_h5o24"]
+[ext_resource type="PackedScene" uid="uid://cj7q85xtdcjh3" path="res://game_over/game_over.tscn" id="6_fn3g3"]
 
-[node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship")]
+[node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship", "game_over_screen")]
 script = ExtResource("1_tcf2h")
 ship = NodePath("Ship")
+game_over_screen = NodePath("GameOver")
 rock_scene = ExtResource("2_4717r")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1881901072]
@@ -32,3 +34,5 @@ rotation = -1.5707964
 [node name="Hud" parent="." unique_id=741916927 node_paths=PackedStringArray("world", "ship") instance=ExtResource("4_h5o24")]
 world = NodePath("..")
 ship = NodePath("../Ship")
+
+[node name="GameOver" parent="." unique_id=538356334 instance=ExtResource("6_fn3g3")]

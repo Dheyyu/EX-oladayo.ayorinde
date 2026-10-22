@@ -31,3 +31,5 @@ You start with 3 lives. A rock that hits your ship costs a life, and the ship bl
 - Ship, laser, rock, and life icon sprites, the Kenvector Future font, and the laser, ship hit, and ship destroyed sounds from [Kenney's Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - Play icon from [Kenney's UI Pack](https://kenney.nl/assets/ui-pack), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- Replay and home icons from [Kenney's Game Icons](https://kenney.nl/assets/game-icons), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).

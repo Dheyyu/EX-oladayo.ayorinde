@@ -6,6 +6,8 @@ signal score_changed(score: int)
 const _PIECES_PER_SPLIT: int = 2
 
 @export var ship: Ship
+@export var game_over_screen: GameOver
+@export var seconds_before_game_over: float = 1.0
 @export var rock_scene: PackedScene
 @export var first_wave_rock_count: int = 4
 @export var rocks_added_per_wave: int = 1
@@ -20,6 +22,7 @@ var _score: int = 0
 
 
 func _ready() -> void:
+	ship.destroyed.connect(_on_ship_destroyed)
 	_spawn_wave()
 
 
@@ -89,3 +92,8 @@ func _on_rock_destroyed(rock: Rock, was_shot: bool) -> void:
 	_split_rock(rock)
 	if _rocks_remaining == 0:
 		_start_next_wave_after_pause()
+
+
+func _on_ship_destroyed() -> void:
+	await get_tree().create_timer(seconds_before_game_over).timeout
+	game_over_screen.show_results(_score, _wave_number)

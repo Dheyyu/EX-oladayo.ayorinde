@@ -15,10 +15,9 @@ func _ready() -> void:
 
 
 func show_results(score: int, wave_number: int) -> void:
-	_score_label.text = "SCORE %d" % score
+	_score_label.text = "%d" % score
 	_wave_label.text = "REACHED WAVE %d" % wave_number
 	show()
-
 
 func _on_play_again_button_pressed() -> void:
 	get_tree().reload_current_scene()

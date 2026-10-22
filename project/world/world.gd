@@ -1,6 +1,7 @@
 class_name World extends Node2D
 
 signal wave_started(wave_number: int)
+signal score_changed(score: int)
 
 const _PIECES_PER_SPLIT: int = 2
 
@@ -15,6 +16,7 @@ const _PIECES_PER_SPLIT: int = 2
 
 var _wave_number: int = 0
 var _rocks_remaining: int = 0
+var _score: int = 0
 
 
 func _ready() -> void:
@@ -75,8 +77,15 @@ func _start_next_wave_after_pause() -> void:
 	_spawn_wave()
 
 
-func _on_rock_destroyed(rock: Rock) -> void:
+func _add_points(points: int) -> void:
+	_score += points
+	score_changed.emit(_score)
+
+
+func _on_rock_destroyed(rock: Rock, was_shot: bool) -> void:
 	_rocks_remaining -= 1
+	if was_shot:
+		_add_points(rock.get_points())
 	_split_rock(rock)
 	if _rocks_remaining == 0:
 		_start_next_wave_after_pause()

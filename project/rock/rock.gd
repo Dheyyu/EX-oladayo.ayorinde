@@ -1,6 +1,6 @@
 class_name Rock extends Area2D
 
-signal destroyed(rock: Rock)
+signal destroyed(rock: Rock, was_shot: bool)
 
 enum Size { SMALL, MEDIUM, BIG }
 
@@ -8,6 +8,12 @@ const _COLLISION_RADIUS_BY_SIZE: Dictionary[Size, float] = {
 	Size.SMALL: 13.0,
 	Size.MEDIUM: 20.0,
 	Size.BIG: 42.0,
+}
+
+const _POINTS_BY_SIZE: Dictionary[Size, int] = {
+	Size.SMALL: 100,
+	Size.MEDIUM: 50,
+	Size.BIG: 20,
 }
 
 @export var big_texture: Texture2D
@@ -38,6 +44,10 @@ func _physics_process(delta: float) -> void:
 	_wrap_around_screen()
 
 
+func get_points() -> int:
+	return _POINTS_BY_SIZE[size]
+
+
 func _texture_for_size() -> Texture2D:
 	match size:
 		Size.SMALL:
@@ -62,15 +72,15 @@ func _wrap_around_screen() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area is Laser:
 		area.queue_free()
-		_break_apart()
+		_break_apart(true)
 
 
 func _on_body_entered(body: Node2D) -> void:
 	var ship: Ship = body as Ship
 	if ship != null and ship.try_take_hit():
-		_break_apart()
+		_break_apart(false)
 
 
-func _break_apart() -> void:
-	destroyed.emit(self)
+func _break_apart(was_shot: bool) -> void:
+	destroyed.emit(self, was_shot)
 	queue_free()

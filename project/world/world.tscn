@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cx7m6284se765" path="res://ship/ship.tscn" id="1_6xmxd"]
 [ext_resource type="Script" uid="uid://nt60uhcmbp5l" path="res://world/world.gd" id="1_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://bm7v41o1a4m51" path="res://rock/rock.tscn" id="2_4717r"]
+[ext_resource type="PackedScene" uid="uid://bbspd8joxfyh4" path="res://hud/hud.tscn" id="4_h5o24"]
 
 [node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship")]
 script = ExtResource("1_tcf2h")
@@ -12,3 +13,7 @@ rock_scene = ExtResource("2_4717r")
 [node name="Ship" parent="." unique_id=703749014 instance=ExtResource("1_6xmxd")]
 position = Vector2(640, 360)
 rotation = -1.5707964
+
+[node name="Hud" parent="." unique_id=741916927 node_paths=PackedStringArray("world", "ship") instance=ExtResource("4_h5o24")]
+world = NodePath("..")
+ship = NodePath("../Ship")

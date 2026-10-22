@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cx7m6284se765"]
+
+[ext_resource type="Script" uid="uid://bl8t70g6qb61j" path="res://ship/ship.gd" id="1_2jgil"]
+[ext_resource type="Texture2D" uid="uid://dwympody22sjb" path="res://ship/ship.png" id="1_jgjpc"]
+
+[node name="Ship" type="CharacterBody2D" unique_id=703749014]
+motion_mode = 1
+script = ExtResource("1_2jgil")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000497800]
+rotation = 1.5707964
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_jgjpc")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1417847737]
+polygon = PackedVector2Array(24, 0, -20, -28, -20, 28)

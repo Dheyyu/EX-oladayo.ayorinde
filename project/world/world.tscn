@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfn42ppf1csxn"]
+
+[ext_resource type="PackedScene" uid="uid://cx7m6284se765" path="res://ship/ship.tscn" id="1_6xmxd"]
+
+[node name="World" type="Node2D" unique_id=980741212]
+
+[node name="Ship" parent="." unique_id=703749014 instance=ExtResource("1_6xmxd")]
+position = Vector2(640, 360)
+rotation = -1.5707964

@@ -8,6 +8,7 @@ class_name Ship extends CharacterBody2D
 @export var laser_scene: PackedScene
 @export var fire_sound: AudioStream
 @export var seconds_between_shots: float = 0.25
+@export var screen_margin: float = 30.0
 
 var _seconds_until_next_shot: float = 0.0
 
@@ -18,7 +19,7 @@ func _physics_process(delta: float) -> void:
 	_turn(delta)
 	_apply_thrust(delta)
 	move_and_slide()
-	_wrap_around_screen()
+	_stay_on_screen()
 	_fire_when_ready(delta)
 
 
@@ -38,10 +39,15 @@ func _apply_thrust(delta: float) -> void:
 	velocity = velocity.limit_length(max_speed)
 
 
-func _wrap_around_screen() -> void:
-	var screen_size: Vector2 = get_viewport_rect().size
-	position.x = wrapf(position.x, 0.0, screen_size.x)
-	position.y = wrapf(position.y, 0.0, screen_size.y)
+func _stay_on_screen() -> void:
+	var top_left_limit: Vector2 = Vector2(screen_margin, screen_margin)
+	var bottom_right_limit: Vector2 = get_viewport_rect().size - top_left_limit
+	var clamped_position: Vector2 = position.clamp(top_left_limit, bottom_right_limit)
+	if clamped_position.x != position.x:
+		velocity.x = 0.0
+	if clamped_position.y != position.y:
+		velocity.y = 0.0
+	position = clamped_position
 
 
 func _fire_when_ready(delta: float) -> void:

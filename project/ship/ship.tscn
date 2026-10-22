@@ -4,12 +4,54 @@
 [ext_resource type="Texture2D" uid="uid://dwympody22sjb" path="res://ship/ship.png" id="1_jgjpc"]
 [ext_resource type="PackedScene" uid="uid://cq4si0gao1ihu" path="res://laser/laser.tscn" id="2_r4tgf"]
 [ext_resource type="AudioStream" uid="uid://bsklr1nnraxon" path="res://laser/laser_fire.wav" id="3_54674"]
+[ext_resource type="AudioStream" uid="uid://dg3dnq5d273ui" path="res://ship/ship_hit.wav" id="4_niecj"]
+[ext_resource type="AudioStream" uid="uid://brrj4ygh5d3k6" path="res://ship/ship_destroyed.wav" id="5_6v61j"]
+
+[sub_resource type="Animation" id="Animation_r4tgf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_54674"]
+resource_name = "blink"
+length = 0.19999999999999998
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_niecj"]
+_data = {
+&"RESET": SubResource("Animation_r4tgf"),
+&"blink": SubResource("Animation_54674")
+}
 
 [node name="Ship" type="CharacterBody2D" unique_id=703749014]
 motion_mode = 1
 script = ExtResource("1_2jgil")
 laser_scene = ExtResource("2_r4tgf")
 fire_sound = ExtResource("3_54674")
+hit_sound = ExtResource("4_niecj")
+destroyed_sound = ExtResource("5_6v61j")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000497800]
 rotation = 1.5707964
@@ -21,3 +63,10 @@ polygon = PackedVector2Array(24, 0, -20, -28, -20, 28)
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1593520318]
 position = Vector2(30, 0)
+
+[node name="InvincibilityTimer" type="Timer" parent="." unique_id=285622399]
+wait_time = 2.0
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=181957020]
+libraries/ = SubResource("AnimationLibrary_niecj")

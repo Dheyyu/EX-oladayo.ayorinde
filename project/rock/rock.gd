@@ -29,6 +29,7 @@ func _ready() -> void:
 	_collision_shape.shape = _circle_for_size()
 	_spin_speed = deg_to_rad(randf_range(-max_spin_degrees, max_spin_degrees))
 	area_entered.connect(_on_area_entered)
+	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(delta: float) -> void:
@@ -61,5 +62,15 @@ func _wrap_around_screen() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if area is Laser:
 		area.queue_free()
-		destroyed.emit(self)
-		queue_free()
+		_break_apart()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	var ship: Ship = body as Ship
+	if ship != null and ship.try_take_hit():
+		_break_apart()
+
+
+func _break_apart() -> void:
+	destroyed.emit(self)
+	queue_free()

@@ -1,5 +1,8 @@
 class_name Ship extends CharacterBody2D
 
+signal lives_changed(lives: int)
+signal destroyed
+
 @export var turn_speed_degrees: float = 240.0
 @export var thrust_acceleration: float = 500.0
 @export var max_speed: float = 450.0
@@ -9,10 +12,21 @@ class_name Ship extends CharacterBody2D
 @export var fire_sound: AudioStream
 @export var seconds_between_shots: float = 0.25
 @export var screen_margin: float = 30.0
+@export var max_lives: int = 3
+@export var hit_sound: AudioStream
+@export var destroyed_sound: AudioStream
 
 var _seconds_until_next_shot: float = 0.0
+var _lives: int = 0
 
 @onready var _muzzle: Marker2D = $Muzzle
+@onready var _invincibility_timer: Timer = $InvincibilityTimer
+@onready var _animation_player: AnimationPlayer = $AnimationPlayer
+
+
+func _ready() -> void:
+	_lives = max_lives
+	_invincibility_timer.timeout.connect(_on_invincibility_timer_timeout)
 
 
 func _physics_process(delta: float) -> void:
@@ -71,3 +85,27 @@ func _play_sound(sound: AudioStream) -> void:
 	add_sibling(sound_player)
 	sound_player.play()
 	sound_player.finished.connect(sound_player.queue_free)
+
+
+func try_take_hit() -> bool:
+	if not _invincibility_timer.is_stopped():
+		return false
+	_lives -= 1
+	lives_changed.emit(_lives)
+	if _lives <= 0:
+		_explode()
+	else:
+		_play_sound(hit_sound)
+		_invincibility_timer.start()
+		_animation_player.play("blink")
+	return true
+
+
+func _explode() -> void:
+	_play_sound(destroyed_sound)
+	destroyed.emit()
+	queue_free()
+
+
+func _on_invincibility_timer_timeout() -> void:
+	_animation_player.stop()

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://sr5myjx3nhgn"]
+
+[ext_resource type="Script" uid="uid://brx5aejdf35ib" path="res://main_menu/main_menu.gd" id="1_bws42"]
+[ext_resource type="Texture2D" uid="uid://df1bq3lhil1js" path="res://world/background.png" id="1_d3a7t"]
+[ext_resource type="PackedScene" uid="uid://dfn42ppf1csxn" path="res://world/world.tscn" id="2_3f7m4"]
+[ext_resource type="Texture2D" uid="uid://cgq8pim5yax4p" path="res://main_menu/play_icon.png" id="4_bws42"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r4u2a"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
+font_size = 24
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ia84y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t6bnd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6at21"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_og6xe"]
+
+[node name="MainMenu" type="Control" unique_id=283840137]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bws42")
+world_scene = ExtResource("2_3f7m4")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1024521540]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_d3a7t")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=152328371]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1487166265]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1993786454]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SPACE ROCKS"
+label_settings = SubResource("LabelSettings_r4u2a")
+horizontal_alignment = 1
+
+[node name="InstructionsLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1338146000]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shoot the rocks. Don't get hit.
+W / S to thrust, A / D to turn, Space to shoot"
+label_settings = SubResource("LabelSettings_dg84a")
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1598328394]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/icon_pressed_color = Color(0.37254903, 0.65882355, 0.78431374, 1)
+theme_override_colors/icon_hover_color = Color(0.62352943, 0.9098039, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ia84y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_t6bnd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6at21")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_og6xe")
+icon = ExtResource("4_bws42")

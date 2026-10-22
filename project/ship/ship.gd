@@ -5,6 +5,13 @@ class_name Ship extends CharacterBody2D
 @export var max_speed: float = 450.0
 @export var drift_deceleration: float = 80.0
 @export var reverse_acceleration: float = 250.0
+@export var laser_scene: PackedScene
+@export var fire_sound: AudioStream
+@export var seconds_between_shots: float = 0.25
+
+var _seconds_until_next_shot: float = 0.0
+
+@onready var _muzzle: Marker2D = $Muzzle
 
 
 func _physics_process(delta: float) -> void:
@@ -12,6 +19,7 @@ func _physics_process(delta: float) -> void:
 	_apply_thrust(delta)
 	move_and_slide()
 	_wrap_around_screen()
+	_fire_when_ready(delta)
 
 
 func _turn(delta: float) -> void:
@@ -34,3 +42,26 @@ func _wrap_around_screen() -> void:
 	var screen_size: Vector2 = get_viewport_rect().size
 	position.x = wrapf(position.x, 0.0, screen_size.x)
 	position.y = wrapf(position.y, 0.0, screen_size.y)
+
+
+func _fire_when_ready(delta: float) -> void:
+	_seconds_until_next_shot -= delta
+	if Input.is_action_pressed("shoot") and _seconds_until_next_shot <= 0.0:
+		_fire_laser()
+		_seconds_until_next_shot = seconds_between_shots
+
+
+func _fire_laser() -> void:
+	var laser: Laser = laser_scene.instantiate()
+	add_sibling(laser)
+	laser.global_position = _muzzle.global_position
+	laser.global_rotation = global_rotation
+	_play_sound(fire_sound)
+
+
+func _play_sound(sound: AudioStream) -> void:
+	var sound_player: AudioStreamPlayer = AudioStreamPlayer.new()
+	sound_player.stream = sound
+	add_sibling(sound_player)
+	sound_player.play()
+	sound_player.finished.connect(sound_player.queue_free)

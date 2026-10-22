@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cq4si0gao1ihu"]
+
+[ext_resource type="Script" uid="uid://dva4xkvhvv3pg" path="res://laser/laser.gd" id="1_1urul"]
+[ext_resource type="Texture2D" uid="uid://dis8hs1p782c3" path="res://laser/laser.png" id="1_208yb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4u2a"]
+size = Vector2(54, 9)
+
+[node name="Laser" type="Area2D" unique_id=861913191]
+script = ExtResource("1_1urul")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=910139532]
+rotation = 1.5707964
+texture = ExtResource("1_208yb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=714530654]
+shape = SubResource("RectangleShape2D_r4u2a")

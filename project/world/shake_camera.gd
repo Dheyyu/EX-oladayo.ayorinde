@@ -9,7 +9,8 @@ var _trauma: float = 0.0
 func _process(delta: float) -> void:
 	_trauma = maxf(_trauma - trauma_decay_per_second * delta, 0.0)
 	var shake_strength: float = _trauma * _trauma
-	offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * max_offset_pixels * shake_strength
+	var random_direction: Vector2 = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
+	offset = random_direction * max_offset_pixels * shake_strength
 
 
 func shake(trauma_added: float) -> void:

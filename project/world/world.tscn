@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://df1bq3lhil1js" path="res://world/background.png" id="3_mmdvd"]
 [ext_resource type="PackedScene" uid="uid://bbspd8joxfyh4" path="res://hud/hud.tscn" id="4_h5o24"]
 [ext_resource type="PackedScene" uid="uid://cj7q85xtdcjh3" path="res://game_over/game_over.tscn" id="6_fn3g3"]
+[ext_resource type="AudioStream" uid="uid://dio6d8uyqwvf8" path="res://world/space_music.ogg" id="7_sc4t8"]
 
 [node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship", "game_over_screen")]
 script = ExtResource("1_tcf2h")
@@ -36,3 +37,8 @@ world = NodePath("..")
 ship = NodePath("../Ship")
 
 [node name="GameOver" parent="." unique_id=538356334 instance=ExtResource("6_fn3g3")]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=548089130]
+stream = ExtResource("7_sc4t8")
+volume_db = -8.0
+autoplay = true

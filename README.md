@@ -35,3 +35,5 @@ You start with 3 lives. A rock that hits your ship costs a life, and the ship bl
 - Replay and home icons from [Kenney's Game Icons](https://kenney.nl/assets/game-icons), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - Game over and score title images from [Kenney's Shooting Gallery](https://kenney.nl/assets/shooting-gallery), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- "SpacyLoop" music by [ElectronicFreaker](https://opengameart.org/content/spacyloop) on OpenGameArt, licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).

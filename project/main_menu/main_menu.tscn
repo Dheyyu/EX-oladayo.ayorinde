@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://df1bq3lhil1js" path="res://world/background.png" id="1_d3a7t"]
 [ext_resource type="PackedScene" uid="uid://dfn42ppf1csxn" path="res://world/world.tscn" id="2_3f7m4"]
 [ext_resource type="Texture2D" uid="uid://cgq8pim5yax4p" path="res://main_menu/play_icon.png" id="4_bws42"]
+[ext_resource type="AudioStream" uid="uid://dio6d8uyqwvf8" path="res://world/space_music.ogg" id="5_3f7m4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r4u2a"]
 font_size = 64
@@ -79,3 +80,8 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_t6bnd")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_6at21")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_og6xe")
 icon = ExtResource("4_bws42")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=522750964]
+stream = ExtResource("5_3f7m4")
+volume_db = -8.0
+autoplay = true

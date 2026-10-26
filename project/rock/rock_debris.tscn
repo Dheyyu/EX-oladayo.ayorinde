@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://8l6tgf3lst73"]
+
+[ext_resource type="Texture2D" uid="uid://c8q33jvdnmsl0" path="res://rock/rock_small.png" id="1_8k0vt"]
+[ext_resource type="Script" uid="uid://dbq5db2i0thte" path="res://rock/rock_debris.gd" id="2_2q26q"]
+
+[sub_resource type="Gradient" id="Gradient_r4u2a"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[node name="RockDebris" type="CPUParticles2D" unique_id=371152847]
+emitting = false
+amount = 14
+texture = ExtResource("1_8k0vt")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 200.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+damping_min = 100.0
+damping_max = 150.0
+angle_max = 360.0
+scale_amount_min = 0.2
+scale_amount_max = 0.45
+color_ramp = SubResource("Gradient_r4u2a")
+script = ExtResource("2_2q26q")

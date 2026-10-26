@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://nwnjjmp2cig6" path="res://rock/rock_medium.png" id="3_t0tji"]
 [ext_resource type="Texture2D" uid="uid://c8q33jvdnmsl0" path="res://rock/rock_small.png" id="4_rgv3p"]
 [ext_resource type="AudioStream" uid="uid://b1wyxkknp13t2" path="res://rock/rock_break.wav" id="5_t0tji"]
+[ext_resource type="PackedScene" uid="uid://8l6tgf3lst73" path="res://rock/rock_debris.tscn" id="6_rgv3p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rgv3p"]
 radius = 42.0
@@ -15,6 +16,7 @@ big_texture = ExtResource("2_74c8a")
 medium_texture = ExtResource("3_t0tji")
 small_texture = ExtResource("4_rgv3p")
 break_sound = ExtResource("5_t0tji")
+debris_scene = ExtResource("6_rgv3p")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1874145212]
 

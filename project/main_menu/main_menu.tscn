@@ -65,7 +65,8 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 text = "Shoot the rocks. Don't get hit.
-W / S to thrust, A / D to turn, Space to shoot"
+W / S or Up / Down to fly, A / D or Left / Right to turn
+Space to shoot"
 label_settings = SubResource("LabelSettings_dg84a")
 horizontal_alignment = 1
 

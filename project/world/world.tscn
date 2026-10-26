@@ -7,11 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://bbspd8joxfyh4" path="res://hud/hud.tscn" id="4_h5o24"]
 [ext_resource type="PackedScene" uid="uid://cj7q85xtdcjh3" path="res://game_over/game_over.tscn" id="6_fn3g3"]
 [ext_resource type="AudioStream" uid="uid://dio6d8uyqwvf8" path="res://world/space_music.ogg" id="7_sc4t8"]
+[ext_resource type="Script" uid="uid://bylb1sgqd0r3g" path="res://world/shake_camera.gd" id="8_ai45w"]
 
-[node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship", "game_over_screen")]
+[node name="World" type="Node2D" unique_id=980741212 node_paths=PackedStringArray("ship", "game_over_screen", "camera")]
 script = ExtResource("1_tcf2h")
 ship = NodePath("Ship")
 game_over_screen = NodePath("GameOver")
+camera = NodePath("ShakeCamera")
 rock_scene = ExtResource("2_4717r")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1881901072]
@@ -42,3 +44,7 @@ ship = NodePath("../Ship")
 stream = ExtResource("7_sc4t8")
 volume_db = -8.0
 autoplay = true
+
+[node name="ShakeCamera" type="Camera2D" parent="." unique_id=1260271795]
+position = Vector2(640, 360)
+script = ExtResource("8_ai45w")

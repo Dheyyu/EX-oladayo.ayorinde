@@ -9,6 +9,9 @@ const _SECONDS_PER_COUNT: float = 1.0
 
 @export var ship: Ship
 @export var game_over_screen: GameOver
+@export var camera: ShakeCamera
+@export var rock_break_shake: float = 0.3
+@export var ship_hit_shake: float = 0.8
 @export var seconds_before_game_over: float = 1.0
 @export var rock_scene: PackedScene
 @export var first_wave_rock_count: int = 6
@@ -27,6 +30,7 @@ var _score: int = 0
 
 func _ready() -> void:
 	ship.destroyed.connect(_on_ship_destroyed)
+	ship.lives_changed.connect(_on_ship_lives_changed)
 	_begin_wave()
 
 
@@ -103,6 +107,7 @@ func _add_points(points: int) -> void:
 
 
 func _on_rock_destroyed(rock: Rock, was_shot: bool) -> void:
+	camera.shake(rock_break_shake)
 	_rocks_remaining -= 1
 	if was_shot:
 		_add_points(rock.get_points())
@@ -114,3 +119,7 @@ func _on_rock_destroyed(rock: Rock, was_shot: bool) -> void:
 func _on_ship_destroyed() -> void:
 	await _wait_seconds(seconds_before_game_over)
 	game_over_screen.show_results(_score, _wave_number)
+
+
+func _on_ship_lives_changed(_lives: int) -> void:
+	camera.shake(ship_hit_shake)

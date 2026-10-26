@@ -12,7 +12,7 @@ Space Rocks is a 2D space shooter inspired by Asteroids. Fly your ship around th
 | <kbd>A</kbd> / <kbd>Left arrow</kbd> | Turn left |
 | <kbd>S</kbd> / <kbd>Down arrow</kbd> | Fly backward |
 | <kbd>D</kbd> / <kbd>Right arrow</kbd> | Turn right |
-| Left Mouse Button <kbd>Spacebar</kbd> | Shoot |
+| <kbd>Spacebar</kbd> | Shoot |
 
 ## How to Play
 
@@ -28,7 +28,7 @@ You start with 3 lives. A rock that hits your ship costs a life, and the ship bl
 
 ## Third-Party Assets
 
-- Ship, laser, rock, and life icon sprites, the Kenvector Future font, and the laser, ship hit, and ship destroyed sounds from [Kenney's Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Ship, laser, rock, life icon, and background sprites, the Kenvector Future font, and the laser, ship hit, and ship destroyed sounds from [Kenney's Space Shooter Remastered](https://kenney.nl/assets/space-shooter-remastered), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 - Play icon from [Kenney's UI Pack](https://kenney.nl/assets/ui-pack), licensed under [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 

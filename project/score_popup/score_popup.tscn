@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cru5atyayapto"]
+
+[ext_resource type="Script" uid="uid://bl2yl27u58nr5" path="res://score_popup/score_popup.gd" id="1_x1ben"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r4u2a"]
+font_size = 24
+font_color = Color(1, 0.8784314, 0.4, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="ScorePopup" type="Node2D" unique_id=45296497]
+script = ExtResource("1_x1ben")
+
+[node name="Label" type="Label" parent="." unique_id=249848259]
+offset_left = -60.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+text = "+100"
+label_settings = SubResource("LabelSettings_r4u2a")
+horizontal_alignment = 1
+vertical_alignment = 1

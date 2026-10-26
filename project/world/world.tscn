@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cx7m6284se765" path="res://ship/ship.tscn" id="1_6xmxd"]
 [ext_resource type="Script" uid="uid://nt60uhcmbp5l" path="res://world/world.gd" id="1_tcf2h"]
 [ext_resource type="PackedScene" uid="uid://bm7v41o1a4m51" path="res://rock/rock.tscn" id="2_4717r"]
+[ext_resource type="PackedScene" uid="uid://cru5atyayapto" path="res://score_popup/score_popup.tscn" id="3_4papg"]
 [ext_resource type="Texture2D" uid="uid://df1bq3lhil1js" path="res://world/background.png" id="3_mmdvd"]
 [ext_resource type="PackedScene" uid="uid://bbspd8joxfyh4" path="res://hud/hud.tscn" id="4_h5o24"]
 [ext_resource type="PackedScene" uid="uid://cj7q85xtdcjh3" path="res://game_over/game_over.tscn" id="6_fn3g3"]
@@ -15,6 +16,7 @@ ship = NodePath("Ship")
 game_over_screen = NodePath("GameOver")
 camera = NodePath("ShakeCamera")
 rock_scene = ExtResource("2_4717r")
+score_popup_scene = ExtResource("3_4papg")
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1881901072]
 layer = -1

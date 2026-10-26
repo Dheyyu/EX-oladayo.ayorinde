@@ -14,6 +14,7 @@ const _SECONDS_PER_COUNT: float = 1.0
 @export var ship_hit_shake: float = 0.8
 @export var seconds_before_game_over: float = 1.0
 @export var rock_scene: PackedScene
+@export var score_popup_scene: PackedScene
 @export var first_wave_rock_count: int = 6
 @export var rocks_added_per_wave: int = 2
 @export var seconds_between_waves: float = 1.0
@@ -106,11 +107,19 @@ func _add_points(points: int) -> void:
 	score_changed.emit(_score)
 
 
+func _show_score_popup(points: int, popup_position: Vector2) -> void:
+	var popup: ScorePopup = score_popup_scene.instantiate()
+	popup.points = points
+	popup.position = popup_position
+	add_child(popup)
+
+
 func _on_rock_destroyed(rock: Rock, was_shot: bool) -> void:
 	camera.shake(rock_break_shake)
 	_rocks_remaining -= 1
 	if was_shot:
 		_add_points(rock.get_points())
+		_show_score_popup(rock.get_points(), rock.position)
 	_split_rock(rock)
 	if _rocks_remaining == 0:
 		_start_next_wave_after_pause()

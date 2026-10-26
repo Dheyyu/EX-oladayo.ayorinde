@@ -20,6 +20,8 @@ const _POINTS_BY_SIZE: Dictionary[Size, int] = {
 @export var medium_texture: Texture2D
 @export var small_texture: Texture2D
 @export var max_spin_degrees: float = 90.0
+@export var break_sound: AudioStream
+@export var break_volume_db: float = -12.0
 
 var size: Size = Size.BIG
 var velocity: Vector2 = Vector2.ZERO
@@ -82,5 +84,15 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _break_apart(was_shot: bool) -> void:
+	_play_break_sound()
 	destroyed.emit(self, was_shot)
 	queue_free()
+
+
+func _play_break_sound() -> void:
+	var sound_player: AudioStreamPlayer = AudioStreamPlayer.new()
+	sound_player.stream = break_sound
+	sound_player.volume_db = break_volume_db
+	sound_player.autoplay = true
+	sound_player.finished.connect(sound_player.queue_free)
+	add_sibling.call_deferred(sound_player)

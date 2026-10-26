@@ -4,12 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://b2cu0c4wstnqe" path="res://rock/rock_big.png" id="2_74c8a"]
 [ext_resource type="Texture2D" uid="uid://nwnjjmp2cig6" path="res://rock/rock_medium.png" id="3_t0tji"]
 [ext_resource type="Texture2D" uid="uid://c8q33jvdnmsl0" path="res://rock/rock_small.png" id="4_rgv3p"]
+[ext_resource type="AudioStream" uid="uid://b1wyxkknp13t2" path="res://rock/rock_break.wav" id="5_t0tji"]
 
 [node name="Rock" type="Area2D" unique_id=878042916]
 script = ExtResource("1_qslt5")
 big_texture = ExtResource("2_74c8a")
 medium_texture = ExtResource("3_t0tji")
 small_texture = ExtResource("4_rgv3p")
+break_sound = ExtResource("5_t0tji")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1874145212]
 

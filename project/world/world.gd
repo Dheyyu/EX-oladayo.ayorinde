@@ -1,9 +1,11 @@
 class_name World extends Node2D
 
 signal wave_started(wave_number: int)
+signal wave_countdown_ticked(seconds_left: int)
 signal score_changed(score: int)
 
 const _PIECES_PER_SPLIT: int = 2
+const _SECONDS_PER_COUNT: float = 1.0
 
 @export var ship: Ship
 @export var game_over_screen: GameOver
@@ -11,7 +13,8 @@ const _PIECES_PER_SPLIT: int = 2
 @export var rock_scene: PackedScene
 @export var first_wave_rock_count: int = 4
 @export var rocks_added_per_wave: int = 1
-@export var seconds_between_waves: float = 1.5
+@export var seconds_between_waves: float = 1.0
+@export var countdown_from: int = 3
 @export var safe_spawn_distance: float = 200.0
 @export var min_rock_speed: float = 60.0
 @export var max_rock_speed: float = 140.0
@@ -23,12 +26,20 @@ var _score: int = 0
 
 func _ready() -> void:
 	ship.destroyed.connect(_on_ship_destroyed)
-	_spawn_wave()
+	_begin_wave()
 
 
-func _spawn_wave() -> void:
+func _begin_wave() -> void:
 	_wave_number += 1
 	wave_started.emit(_wave_number)
+	await _wait_seconds(_SECONDS_PER_COUNT)
+	for seconds_left: int in range(countdown_from, 0, -1):
+		wave_countdown_ticked.emit(seconds_left)
+		await _wait_seconds(_SECONDS_PER_COUNT)
+	_spawn_rocks_for_wave()
+
+
+func _spawn_rocks_for_wave() -> void:
 	var rock_count: int = first_wave_rock_count + (_wave_number - 1) * rocks_added_per_wave
 	for _rock_number in rock_count:
 		_spawn_rock(Rock.Size.BIG, _random_safe_spawn_position())
@@ -76,8 +87,12 @@ func _split_rock(rock: Rock) -> void:
 
 
 func _start_next_wave_after_pause() -> void:
-	await get_tree().create_timer(seconds_between_waves).timeout
-	_spawn_wave()
+	await _wait_seconds(seconds_between_waves)
+	_begin_wave()
+
+
+func _wait_seconds(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
 
 
 func _add_points(points: int) -> void:
@@ -95,5 +110,5 @@ func _on_rock_destroyed(rock: Rock, was_shot: bool) -> void:
 
 
 func _on_ship_destroyed() -> void:
-	await get_tree().create_timer(seconds_before_game_over).timeout
+	await _wait_seconds(seconds_before_game_over)
 	game_over_screen.show_results(_score, _wave_number)

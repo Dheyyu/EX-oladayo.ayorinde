@@ -9,6 +9,9 @@ font_size = 28
 [sub_resource type="LabelSettings" id="LabelSettings_dg84a"]
 font_size = 28
 
+[sub_resource type="LabelSettings" id="LabelSettings_hncm8"]
+font_size = 96
+
 [node name="Hud" type="CanvasLayer" unique_id=741916927]
 script = ExtResource("1_2gk58")
 
@@ -59,3 +62,18 @@ texture = ExtResource("1_6ca3a")
 [node name="TextureRect3" type="TextureRect" parent="TopBarMargin/TopBar/LifeIcons" unique_id=1385976642]
 layout_mode = 2
 texture = ExtResource("1_6ca3a")
+
+[node name="AnnouncementLabel" type="Label" parent="." unique_id=1084241646]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_hncm8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnnouncementTimer" type="Timer" parent="." unique_id=1675352968]
+one_shot = true

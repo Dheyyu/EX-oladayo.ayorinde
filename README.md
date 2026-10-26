@@ -24,7 +24,7 @@ Big rocks break into two medium rocks, and medium rocks break into two small roc
 | Medium | 50 |
 | Small | 100 |
 
-You start with 3 lives. A rock that hits your ship costs a life, and the ship blinks for 2 seconds while rocks pass through it. Clear every rock to start the next wave, which brings one more big rock than the last.
+You start with 3 lives. A rock that hits your ship costs a life, and the ship blinks for 2 seconds while rocks pass through it. Clear every rock to start the next wave, which counts down from 3 and brings one more big rock than the last.
 
 ## Third-Party Assets
 

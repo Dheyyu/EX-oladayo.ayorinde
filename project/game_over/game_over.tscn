@@ -54,13 +54,14 @@ layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("3_8daw5")
 
-[node name="ScoreRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=2053450944]
+[node name="ScoreRow" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1816452050]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="ScoreImage" type="TextureRect" parent="CenterContainer/VBoxContainer/ScoreRow" unique_id=1163241762]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("4_urcv1")
 

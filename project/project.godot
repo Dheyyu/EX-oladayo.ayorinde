@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Mid Semester Jam"
+config/name="Space Rocks"
 run/main_scene="uid://sr5myjx3nhgn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 

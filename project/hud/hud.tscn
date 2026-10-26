@@ -31,7 +31,7 @@ size_flags_vertical = 0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Score 0"
+text = "SCORE 0"
 label_settings = SubResource("LabelSettings_r4u2a")
 
 [node name="WaveLabel" type="Label" parent="TopBarMargin/TopBar" unique_id=1413331048]

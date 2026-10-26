@@ -11,13 +11,14 @@ const _SECONDS_PER_COUNT: float = 1.0
 @export var game_over_screen: GameOver
 @export var seconds_before_game_over: float = 1.0
 @export var rock_scene: PackedScene
-@export var first_wave_rock_count: int = 4
-@export var rocks_added_per_wave: int = 1
+@export var first_wave_rock_count: int = 6
+@export var rocks_added_per_wave: int = 2
 @export var seconds_between_waves: float = 1.0
 @export var countdown_from: int = 3
 @export var safe_spawn_distance: float = 200.0
-@export var min_rock_speed: float = 60.0
-@export var max_rock_speed: float = 140.0
+@export var min_rock_speed: float = 90.0
+@export var max_rock_speed: float = 180.0
+@export var rock_speed_added_per_wave: float = 15.0
 
 var _wave_number: int = 0
 var _rocks_remaining: int = 0
@@ -57,7 +58,8 @@ func _spawn_rock(rock_size: Rock.Size, spawn_position: Vector2) -> void:
 
 func _random_rock_velocity() -> Vector2:
 	var direction: Vector2 = Vector2.RIGHT.rotated(randf() * TAU)
-	return direction * randf_range(min_rock_speed, max_rock_speed)
+	var wave_speed_bonus: float = (_wave_number - 1) * rock_speed_added_per_wave
+	return direction * (randf_range(min_rock_speed, max_rock_speed) + wave_speed_bonus)
 
 
 func _random_safe_spawn_position() -> Vector2:

@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://c8q33jvdnmsl0" path="res://rock/rock_small.png" id="4_rgv3p"]
 [ext_resource type="AudioStream" uid="uid://b1wyxkknp13t2" path="res://rock/rock_break.wav" id="5_t0tji"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgv3p"]
+radius = 42.0
+
 [node name="Rock" type="Area2D" unique_id=878042916]
 script = ExtResource("1_qslt5")
 big_texture = ExtResource("2_74c8a")
@@ -16,3 +19,4 @@ break_sound = ExtResource("5_t0tji")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1874145212]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=457073383]
+shape = SubResource("CircleShape2D_rgv3p")

@@ -21,6 +21,7 @@ var _lives: int = 0
 @onready var _muzzle: Marker2D = $Muzzle
 @onready var _invincibility_timer: Timer = $InvincibilityTimer
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _thruster_flame: AnimatedSprite2D = $ThrusterFlame
 
 
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_move(delta)
+	_show_thruster_flame()
 	move_and_slide()
 	_stay_on_screen()
 	_fire_when_ready(delta)
@@ -67,6 +69,10 @@ func _target_speed() -> float:
 	if Input.is_action_pressed("move_backward"):
 		return -backward_speed
 	return 0.0
+
+
+func _show_thruster_flame() -> void:
+	_thruster_flame.visible = Input.is_action_pressed("move_forward")
 
 
 func _stay_on_screen() -> void:

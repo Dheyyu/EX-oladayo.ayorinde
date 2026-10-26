@@ -6,6 +6,26 @@
 [ext_resource type="AudioStream" uid="uid://bsklr1nnraxon" path="res://laser/laser_fire.wav" id="3_54674"]
 [ext_resource type="AudioStream" uid="uid://dg3dnq5d273ui" path="res://ship/ship_hit.wav" id="4_niecj"]
 [ext_resource type="AudioStream" uid="uid://brrj4ygh5d3k6" path="res://ship/ship_destroyed.wav" id="5_6v61j"]
+[ext_resource type="Texture2D" uid="uid://cwpnef7cc6wxj" path="res://ship/thruster_flame_1.png" id="6_ufgy0"]
+[ext_resource type="Texture2D" uid="uid://c3gl5m50g53eh" path="res://ship/thruster_flame_2.png" id="7_xpm83"]
+[ext_resource type="Texture2D" uid="uid://csyvik3wmhrj4" path="res://ship/thruster_flame_3.png" id="8_gcsj1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r4u2a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ufgy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xpm83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gcsj1")
+}],
+"loop": 1,
+"name": &"flicker",
+"speed": 12.0
+}]
 
 [sub_resource type="Animation" id="Animation_r4tgf"]
 length = 0.001
@@ -52,6 +72,14 @@ laser_scene = ExtResource("2_r4tgf")
 fire_sound = ExtResource("3_54674")
 hit_sound = ExtResource("4_niecj")
 destroyed_sound = ExtResource("5_6v61j")
+
+[node name="ThrusterFlame" type="AnimatedSprite2D" parent="." unique_id=1022281055]
+visible = false
+position = Vector2(-36, 0)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_r4u2a")
+animation = &"flicker"
+autoplay = "flicker"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2000497800]
 rotation = 1.5707964
